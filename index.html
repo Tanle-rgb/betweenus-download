@@ -1,0 +1,1708 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>BetweenUs – Góc nhỏ để hai đứa hiểu nhau hơn</title>
+<meta name="description" content="BetweenUs là web app cho cặp đôi: cùng chơi, hỏi nhau mỗi ngày và lưu lại những điều hiểu về người ấy trong Sổ tay. Miễn phí trải nghiệm.">
+<meta name="theme-color" content="#FBE4F0">
+<meta property="og:type" content="website">
+<meta property="og:title" content="BetweenUs – Góc nhỏ để hai đứa hiểu nhau hơn">
+<meta property="og:description" content="Cùng chơi, hỏi nhau mỗi ngày, lưu lại những điều hiểu về người ấy. Miễn phí trải nghiệm.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --sky-1:#EFE4FF; --sky-2:#FFE1EE; --sky-3:#FFF1E6;
+    --honey:#FFB81C; --honey-deep:#F08A00;
+    --peony:#FF6FA8; --peony-deep:#E2407F;
+    --heart:#FF4D8D;
+    --ink:#3D1B3A; --ink-soft:#7B5A74;
+    --paper:#FFFFFF; --blush:#FFF0F6; --line:#F6DDE9;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;font-family:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:16px;line-height:1.65;color:var(--ink);
+       background:linear-gradient(180deg,var(--sky-1) 0%,var(--sky-2) 38%,var(--sky-3) 100%) fixed;-webkit-font-smoothing:antialiased}
+  a{color:var(--peony-deep);text-underline-offset:3px}
+  :focus-visible{outline:3px solid var(--peony);outline-offset:3px;border-radius:8px}
+  .display{font-family:"Baloo 2","Be Vietnam Pro",sans-serif;letter-spacing:-.01em}
+
+  /* ---------- Hero ---------- */
+  .hero{position:relative;max-width:640px;margin:0 auto;padding:22px 22px 0;text-align:center;overflow:hidden}
+  .brand{display:flex;align-items:center;gap:8px;font-weight:800;font-size:21px;color:var(--ink);text-decoration:none;width:max-content}
+  .brand svg{width:30px;height:30px}
+  .scene{display:block;width:100%;max-width:420px;height:auto;margin:10px auto 0}
+  h1{font-size:clamp(32px,8.4vw,46px);line-height:1.32;font-weight:800;margin:18px auto 12px;padding:.14em .04em .04em;max-width:16ch;text-wrap:balance;
+     background:linear-gradient(100deg,#C2367A 0%,#E2407F 40%,#F08A00 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .lead{max-width:36ch;text-wrap:balance;margin:0 auto 22px;color:var(--ink-soft);font-size:17px}
+  .cta{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-width:min(100%,320px);padding:17px 28px;border-radius:999px;
+       font-family:"Baloo 2",sans-serif;font-weight:800;font-size:20px;color:#fff;text-decoration:none;
+       background:linear-gradient(180deg,#FF7DB2 0%,var(--peony-deep) 100%);
+       box-shadow:0 10px 24px rgba(226,64,127,.35), inset 0 2px 0 rgba(255,255,255,.35);transition:transform .12s ease, box-shadow .12s ease}
+  .cta:hover{transform:translateY(-2px);box-shadow:0 14px 28px rgba(226,64,127,.4), inset 0 2px 0 rgba(255,255,255,.35)}
+  .cta:active{transform:translateY(1px) scale(.99)}
+  .cta svg{width:22px;height:22px}
+  .howto{display:inline-block;margin-top:14px;font-size:14.5px;font-weight:600;color:var(--peony-deep);max-width:34ch}
+  .inapp{max-width:420px;margin:0 auto 18px;text-align:left;background:#fff;border-radius:20px;padding:14px 16px;box-shadow:0 0 0 2px #FFD3E4, 0 8px 20px rgba(226,64,127,.12);font-size:14.5px;line-height:1.55}
+  .inapp p{margin:4px 0 10px;color:var(--ink-soft)}
+  .inapp-row{display:flex;gap:8px;flex-wrap:wrap}
+  .inapp .btn{padding:9px 16px;font-size:14px;text-decoration:none}
+  .facts{display:flex;justify-content:center;flex-wrap:wrap;gap:6px 18px;margin:14px 0 30px;padding:0;list-style:none;font-size:14.5px;color:var(--ink-soft);font-weight:500}
+  .facts li{display:flex;align-items:center;gap:6px}
+  .facts svg{width:16px;height:16px;flex:none}
+
+  /* ---------- Panels ---------- */
+  .sheet{max-width:640px;margin:0 auto;padding:4px 14px 8px;display:grid;gap:18px}
+  .panel{position:relative;overflow:hidden;border-radius:32px;padding:30px 22px 28px;box-shadow:0 14px 34px rgba(226,64,127,.13)}
+  .panel>*{position:relative;z-index:1}
+  .panel::after{content:"";position:absolute;z-index:0;right:-56px;top:-64px;width:180px;height:180px;border-radius:50%;background:rgba(255,255,255,.28)}
+  .panel::before{content:"";position:absolute;z-index:0;left:-40px;bottom:-50px;width:120px;height:120px;border-radius:50%;background:rgba(255,255,255,.18)}
+  h2{font-family:"Baloo 2",sans-serif;font-size:27px;line-height:1.3;font-weight:800;margin:0 0 6px;display:flex;align-items:center;gap:10px}
+  h2 .hico{width:36px;height:36px;flex:none;border-radius:12px;display:grid;place-items:center;background:#fff;box-shadow:0 4px 10px rgba(0,0,0,.06)}
+  h2 .hico svg{width:22px;height:22px}
+  .sub{color:var(--ink-soft);margin:0 0 20px;max-width:46ch;text-wrap:pretty}
+
+  /* features: kẹo màu */
+  .p-features{background:linear-gradient(160deg,#FFF0F7 0%,#F4ECFF 100%)}
+  .features{display:grid;grid-template-columns:1fr;gap:12px;margin:0;padding:0;list-style:none}
+  @media (min-width:520px){.features{grid-template-columns:1fr 1fr}}
+  .features li{display:grid;grid-template-columns:48px 1fr;gap:12px;align-items:start;padding:16px 16px 16px 14px;border-radius:22px;
+       box-shadow:inset 0 2px 0 rgba(255,255,255,.7), 0 6px 14px rgba(120,40,90,.08)}
+  .features li:nth-child(3n+1){background:linear-gradient(145deg,#FFF7D6 0%,#FFD45E 100%)}
+  .features li:nth-child(3n+2){background:linear-gradient(145deg,#FFE6F1 0%,#FFA3C9 100%)}
+  .features li:nth-child(3n){background:linear-gradient(145deg,#F2ECFF 0%,#C4B0FF 100%)}
+  .ico{width:48px;height:48px;border-radius:16px;display:grid;place-items:center;background:#fff;box-shadow:0 4px 10px rgba(120,40,90,.12)}
+  .ico svg{width:24px;height:24px}
+  .features li:nth-child(3n+1) .ico{color:#D97A00}
+  .features li:nth-child(3n+2) .ico{color:var(--peony-deep)}
+  .features li:nth-child(3n) .ico{color:#7A55E0}
+  .features b{display:block;font-size:16px;line-height:1.3;margin-bottom:2px}
+  .features span{font-size:14.5px;color:#5E3A57;line-height:1.5}
+
+  /* steps (dùng chung) */
+  .steps{list-style:none;margin:0;padding:0;counter-reset:s}
+  .steps li{counter-increment:s;position:relative;padding:0 0 22px 56px}
+  .steps li:last-child{padding-bottom:0}
+  .steps li::before{content:counter(s);position:absolute;left:0;top:-3px;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;
+       font-family:"Baloo 2",sans-serif;font-weight:800;font-size:19px;color:#fff;background:var(--honey);box-shadow:inset 0 -3px 0 rgba(0,0,0,.08)}
+  .steps li:nth-child(even)::before{background:var(--peony)}
+  .steps li:not(:last-child)::after{content:"";position:absolute;left:18px;top:40px;bottom:4px;width:2px;background:repeating-linear-gradient(to bottom,#F3C6DA 0 5px,transparent 5px 10px)}
+  .steps b{display:block;line-height:1.35}
+  .steps span{color:var(--ink-soft);font-size:15px}
+
+  /* 3 bước: dải hồng cam rực */
+  .p-steps{background:linear-gradient(140deg,#E2407F 0%,#EE5677 55%,#F0713E 100%);color:#fff;box-shadow:0 16px 36px rgba(255,111,168,.35)}
+  .p-steps .sub{color:rgba(255,255,255,.92)}
+  .p-steps .steps li::before{background:#fff;color:var(--peony-deep);box-shadow:0 4px 10px rgba(150,30,80,.2)}
+  .p-steps .steps li:nth-child(even)::before{color:#E07A00}
+  .p-steps .steps li:not(:last-child)::after{background:repeating-linear-gradient(to bottom,rgba(255,255,255,.7) 0 5px,transparent 5px 10px)}
+  .p-steps .steps span{color:rgba(255,255,255,.95)}
+  .p-steps h2,.p-steps b{text-shadow:0 1px 2px rgba(120,20,60,.18)}
+
+  /* cài đặt: tím hồng */
+  .p-install{background:linear-gradient(160deg,#EEE3FF 0%,#FFE4F0 100%)}
+  .hint{display:flex;gap:12px;align-items:flex-start;background:rgba(255,255,255,.75);border-radius:18px;padding:14px 16px;margin-top:22px;font-size:14.5px;line-height:1.55}
+  .hint svg{width:22px;height:22px;flex:none;margin-top:1px;color:#C96A00}
+  .seg{display:inline-flex;background:rgba(255,255,255,.6);border-radius:999px;padding:5px;margin-bottom:22px}
+  .seg button{appearance:none;border:0;background:transparent;font:600 15px "Be Vietnam Pro",sans-serif;color:var(--ink-soft);padding:9px 22px;border-radius:999px;cursor:pointer;transition:background .2s,color .2s}
+  .seg button[aria-selected="true"]{background:linear-gradient(180deg,#FF7DB2,var(--peony-deep));color:#fff;box-shadow:0 4px 12px rgba(226,64,127,.3)}
+
+  /* chia sẻ: vàng hồng */
+  .share-card{background:linear-gradient(150deg,#FFE58A 0%,#FFC2D9 62%,#FF9CC6 100%);text-align:center;box-shadow:0 16px 36px rgba(255,156,198,.35)}
+  .share{display:grid;grid-template-columns:1fr;gap:18px;align-items:center;justify-items:center}
+  @media (min-width:520px){.share-card{text-align:left}.share{grid-template-columns:auto 1fr;justify-items:start;gap:26px}}
+  .share-card .sub{color:#5E3A57}
+  .qr-frame{justify-self:center;position:relative;width:196px;height:196px;padding:14px;border-radius:28px;background:#fff;
+            box-shadow:0 0 0 4px rgba(255,255,255,.6), 0 12px 28px rgba(150,30,80,.18)}
+  .qr-frame svg{display:block;width:100%;height:100%}
+  .qr-badge{position:absolute;left:50%;top:50%;width:40px;height:40px;transform:translate(-50%,-50%);border-radius:12px;background:#fff;display:grid;place-items:center}
+  .qr-badge svg{width:30px;height:30px}
+  .share p{margin:0 0 6px}
+  .url{display:inline-block;font-weight:700;word-break:break-all;background:rgba(255,255,255,.85);padding:6px 12px;border-radius:10px;margin-top:4px;user-select:all;-webkit-user-select:all}
+  .btn-row{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap;justify-content:center}
+  @media (min-width:520px){.btn-row{justify-content:flex-start}}
+  .btn{appearance:none;border:0;cursor:pointer;display:inline-flex;align-items:center;gap:8px;font:700 15px "Be Vietnam Pro",sans-serif;padding:12px 20px;border-radius:999px;background:#fff;color:var(--peony-deep);box-shadow:0 0 0 2px #FFD3E4;transition:background .15s,transform .1s}
+  .btn svg{width:18px;height:18px}
+  .btn.primary{background:linear-gradient(180deg,#FF7DB2,var(--peony-deep));color:#fff;box-shadow:0 6px 16px rgba(226,64,127,.32)}
+  .btn:active{transform:scale(.97)}
+  .btn:hover{background:#FFF0F6}.btn.primary:hover{background:linear-gradient(180deg,#F56AA3,#C9356F)}
+  .status{font-size:14px;color:#9C2459;min-height:1.4em;margin:10px 0 0;font-weight:700}
+
+  /* xu: mật ong */
+  .p-coin{background:linear-gradient(160deg,#FFF7DA 0%,#FFE0A3 100%)}
+  .p-coin .sub{color:#6B4A3A}
+  /* dữ liệu: trắng, yên tĩnh */
+  .p-data{background:#fff;box-shadow:0 10px 26px rgba(226,64,127,.08)}
+  .p-data::after,.p-data::before{background:#FFF3F8}
+
+  ul.plain{margin:0;padding-left:20px}
+  ul.plain li{margin-bottom:8px}
+  ul.plain li::marker{color:var(--peony-deep)}
+  .fine{font-size:14px;color:var(--ink-soft);margin-top:14px}
+
+  footer{max-width:640px;margin:0 auto;padding:22px 24px 40px;text-align:center;font-size:14px;color:var(--ink-soft)}
+  footer a{font-weight:600}
+
+  [hidden]{display:none!important}
+
+  /* ---------- Motion: one hero moment ---------- */
+  .m-left,.m-right,.m-heart,.floaty,.blink{transform-box:fill-box;transform-origin:center}
+  @media (prefers-reduced-motion:no-preference){
+    .m-left{animation:enterL .9s cubic-bezier(.2,.9,.3,1.2) both, bob 3.4s ease-in-out .9s infinite}
+    .m-right{animation:enterR .9s cubic-bezier(.2,.9,.3,1.2) .08s both, bob 3.4s ease-in-out 2.6s infinite}
+    .string{stroke-dasharray:220;stroke-dashoffset:220;animation:draw .7s ease-out .75s forwards}
+    .m-heart{animation:pop .5s cubic-bezier(.2,.9,.3,1.4) 1.25s both, beat 1.6s ease-in-out 1.9s infinite}
+    .floaty{animation:rise 4.8s ease-in infinite;opacity:0}
+    .f2{animation-delay:1.6s}.f3{animation-delay:3.2s}
+    .blink{animation:blink 5s 2s infinite}
+    h1,.lead,.cta,.facts{animation:fadeUp .6s ease-out both}
+    h1{animation-delay:.25s}.lead{animation-delay:.35s}.cta{animation-delay:.45s}.facts{animation-delay:.55s}
+  }
+  @keyframes enterL{from{transform:translate(-60px,20px) rotate(-12deg);opacity:0}to{transform:none;opacity:1}}
+  @keyframes enterR{from{transform:translate(60px,20px) rotate(12deg);opacity:0}to{transform:none;opacity:1}}
+  @keyframes bob{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-7px) rotate(-1.5deg)}}
+  @keyframes draw{to{stroke-dashoffset:0}}
+  @keyframes pop{from{transform:scale(0)}to{transform:scale(1)}}
+  @keyframes beat{0%,100%{transform:scale(1)}15%{transform:scale(1.16)}30%{transform:scale(.97)}45%{transform:scale(1.08)}}
+  @keyframes rise{0%{transform:translateY(0) scale(.6);opacity:0}15%{opacity:.9}100%{transform:translateY(-90px) scale(1.05);opacity:0}}
+  @keyframes blink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
+  @keyframes fadeUp{from{transform:translateY(12px);opacity:0}to{transform:none;opacity:1}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <a class="brand display" href="#" aria-label="BetweenUs">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="bg-b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF8DBC"/><stop offset="1" stop-color="#E2407F"/></linearGradient></defs><rect width="32" height="32" rx="10" fill="url(#bg-b)"/><path d="M16 24s-7.5-4.4-7.5-9.4C8.5 12 10.4 10 12.8 10c1.4 0 2.5.7 3.2 1.8.7-1.1 1.8-1.8 3.2-1.8 2.4 0 4.3 2 4.3 4.6C23.5 19.6 16 24 16 24z" fill="#fff"/></svg>
+    BetweenUs
+  </a>
+
+  <!-- Mèo & Gấu nắm sợi dây trái tim -->
+  <svg class="scene" viewBox="0 0 360 250" role="img" aria-label="Mèo và Gấu của BetweenUs cùng giữ một trái tim">
+    <defs>
+      <radialGradient id="yBody" cx="35%" cy="28%" r="80%">
+        <stop offset="0" stop-color="#FFF0A6"/><stop offset=".35" stop-color="#FFD23C"/><stop offset=".75" stop-color="#FFAE12"/><stop offset="1" stop-color="#EE8A00"/>
+      </radialGradient>
+      <radialGradient id="pBody" cx="35%" cy="28%" r="80%">
+        <stop offset="0" stop-color="#FFD9EA"/><stop offset=".35" stop-color="#FF9CC6"/><stop offset=".75" stop-color="#FF6FA8"/><stop offset="1" stop-color="#E2407F"/>
+      </radialGradient>
+      <radialGradient id="face" cx="45%" cy="35%" r="70%"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#FFEFE2"/></radialGradient>
+      <linearGradient id="heartG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF8AB8"/><stop offset="1" stop-color="#F0306F"/></linearGradient>
+      <filter id="soft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="4"/></filter>
+    </defs>
+
+    <!-- mây -->
+    <g fill="#fff">
+      <rect x="30" y="226" width="300" height="24" rx="12"/>
+      <circle cx="44" cy="232" r="16"/><circle cx="74" cy="222" r="24"/><circle cx="118" cy="226" r="20"/><circle cx="152" cy="232" r="16"/>
+      <circle cx="206" cy="230" r="18"/><circle cx="244" cy="222" r="24"/><circle cx="288" cy="224" r="22"/><circle cx="318" cy="232" r="16"/>
+    </g>
+    <!-- vòng tròn & tim trang trí -->
+    <circle cx="34" cy="70" r="9" fill="none" stroke="#fff" stroke-width="3" opacity=".9"/>
+    <circle cx="330" cy="98" r="7" fill="none" stroke="#fff" stroke-width="3" opacity=".9"/>
+    <path class="floaty f1" d="M150 70c-3-5-11-4-11 2 0 5 11 11 11 11s11-6 11-11c0-6-8-7-11-2z" fill="#FF8AB8"/>
+    <path class="floaty f2" d="M200 58c-2.4-4-9-3.2-9 1.6 0 4 9 8.8 9 8.8s9-4.8 9-8.8c0-4.8-6.6-5.6-9-1.6z" fill="#B79CFF"/>
+    <path class="floaty f3" d="M176 84c-2-3.4-7.6-2.7-7.6 1.4 0 3.4 7.6 7.4 7.6 7.4s7.6-4 7.6-7.4c0-4.1-5.6-4.8-7.6-1.4z" fill="#FFB81C"/>
+
+    <!-- bóng -->
+    <ellipse cx="96" cy="214" rx="50" ry="8" fill="#E2407F" opacity=".12"/>
+    <ellipse cx="264" cy="214" rx="50" ry="8" fill="#E2407F" opacity=".12"/>
+
+    <!-- Mèo (vàng) -->
+    <g class="m-left">
+      <circle cx="96" cy="56" r="15" fill="none" stroke="#FFB81C" stroke-width="10"/>
+      <circle cx="96" cy="56" r="15" fill="none" stroke="#FFE27A" stroke-width="3" stroke-dasharray="14 80" transform="rotate(200 96 56)"/>
+      <ellipse cx="72" cy="203" rx="17" ry="11" fill="#F29A00"/>
+      <ellipse cx="120" cy="203" rx="17" ry="11" fill="#F29A00"/>
+      <path d="M96 66c-38 0-60 30-60 70 0 40 26 68 60 68s60-28 60-68c0-40-22-70-60-70z" fill="url(#yBody)"/>
+      <ellipse cx="66" cy="96" rx="14" ry="22" fill="#fff" opacity=".45" transform="rotate(28 66 96)"/>
+      <ellipse cx="100" cy="132" rx="44" ry="36" fill="url(#face)"/>
+      <!-- mắt nháy -->
+      <path d="M76 126q9-9 18 0" fill="none" stroke="#3D1B3A" stroke-width="4.5" stroke-linecap="round"/>
+      <g class="blink"><ellipse cx="117" cy="124" rx="7.5" ry="9" fill="#3D1B3A"/><circle cx="119.5" cy="120.5" r="3" fill="#fff"/></g>
+      <ellipse cx="72" cy="143" rx="8" ry="5" fill="#FF8FB1" opacity=".6"/>
+      <ellipse cx="128" cy="143" rx="8" ry="5" fill="#FF8FB1" opacity=".6"/>
+      <path d="M90 142q10 14 22 0z" fill="#8A2340"/>
+      <path d="M95 146q6 5 12 0" fill="#FF7AA6"/>
+      <!-- tay giơ cầm dây -->
+      <ellipse cx="152" cy="146" rx="13" ry="15" fill="#FFC21A" transform="rotate(-20 152 146)"/>
+      <ellipse cx="148" cy="140" rx="5" ry="4" fill="#fff" opacity=".5"/>
+    </g>
+
+    <!-- Gấu (hồng) -->
+    <g class="m-right">
+      <ellipse cx="240" cy="62" rx="15" ry="24" fill="#FF6FA8" transform="rotate(-22 240 62)"/>
+      <ellipse cx="288" cy="62" rx="15" ry="24" fill="#FF6FA8" transform="rotate(22 288 62)"/>
+      <ellipse cx="241" cy="64" rx="7" ry="13" fill="#FFC2DB" transform="rotate(-22 241 64)"/>
+      <ellipse cx="287" cy="64" rx="7" ry="13" fill="#FFC2DB" transform="rotate(22 287 64)"/>
+      <ellipse cx="240" cy="203" rx="17" ry="11" fill="#E2407F"/>
+      <ellipse cx="288" cy="203" rx="17" ry="11" fill="#E2407F"/>
+      <path d="M264 66c-38 0-60 30-60 70 0 40 26 68 60 68s60-28 60-68c0-40-22-70-60-70z" fill="url(#pBody)"/>
+      <ellipse cx="292" cy="96" rx="14" ry="22" fill="#fff" opacity=".4" transform="rotate(-28 292 96)"/>
+      <ellipse cx="260" cy="132" rx="44" ry="36" fill="url(#face)"/>
+      <g class="blink"><ellipse cx="243" cy="124" rx="7.5" ry="9" fill="#3D1B3A"/><circle cx="245.5" cy="120.5" r="3" fill="#fff"/></g>
+      <g class="blink"><ellipse cx="277" cy="124" rx="7.5" ry="9" fill="#3D1B3A"/><circle cx="279.5" cy="120.5" r="3" fill="#fff"/></g>
+      <ellipse cx="232" cy="143" rx="8" ry="5" fill="#FF8FB1" opacity=".7"/>
+      <ellipse cx="288" cy="143" rx="8" ry="5" fill="#FF8FB1" opacity=".7"/>
+      <path d="M252 142q8 9 16 0" fill="none" stroke="#8A2340" stroke-width="4" stroke-linecap="round"/>
+      <ellipse cx="208" cy="146" rx="13" ry="15" fill="#FF7DB2" transform="rotate(20 208 146)"/>
+      <ellipse cx="212" cy="140" rx="5" ry="4" fill="#fff" opacity=".5"/>
+    </g>
+
+    <!-- sợi dây + trái tim -->
+    <path class="string" d="M158 150 Q170 176 180 172 Q190 176 202 150" fill="none" stroke="#E2407F" stroke-width="3" stroke-linecap="round"/>
+    <g class="m-heart">
+      <path d="M180 166c-5-9-21-8-21 4 0 10 21 22 21 22s21-12 21-22c0-12-16-13-21-4z" fill="url(#heartG)" stroke="#fff" stroke-width="3"/>
+      <ellipse cx="171" cy="171" rx="4" ry="2.6" fill="#fff" opacity=".7" transform="rotate(-30 171 171)"/>
+    </g>
+  </svg>
+
+  <h1 class="display">Góc nhỏ để hai đứa hiểu nhau hơn</h1>
+  <p class="lead">Cùng chơi, hỏi nhau mỗi ngày và lưu lại những điều bạn hiểu về người ấy trong Sổ tay.</p>
+  <div class="inapp" id="inapp" hidden>
+    <b>Bạn đang mở trang trong <span id="inapp-name">Facebook</span></b>
+    <p>Để không bị đăng xuất, hãy mở BetweenUs bằng <span id="inapp-browser">trình duyệt</span>: bấm <b>⋯</b> ở góc màn hình rồi chọn <b>Mở bằng trình duyệt</b>.</p>
+    <div class="inapp-row">
+      <a class="btn primary" id="open-chrome" href="#" hidden>Mở bằng Chrome</a>
+      <button class="btn" type="button" id="inapp-copy">Sao chép link</button>
+    </div>
+  </div>
+  <a class="cta js-app-link" href="https://betweenus-mvp-8a77d.web.app">
+    Mở BetweenUs
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-8-4.7-8-10.1C4 7.6 6 5.5 8.6 5.5c1.5 0 2.7.8 3.4 1.9.7-1.1 1.9-1.9 3.4-1.9C18 5.5 20 7.6 20 10.4c0 5.4-8 10.1-8 10.1z" fill="#fff"/></svg>
+  </a>
+  <a class="howto" href="#h-install">Mở xong nhớ thêm BetweenUs vào màn hình chính để lần sau vào nhanh</a>
+  <ul class="facts">
+    <li><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="8" fill="#FFB81C"/><path d="M4.6 8.2l2.2 2.1 4.6-4.6" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Miễn phí trải nghiệm</li>
+    <li><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="8" fill="#FF6FA8"/><path d="M4.6 8.2l2.2 2.1 4.6-4.6" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Chạy ngay trên trình duyệt, không cần tải app</li>
+  </ul>
+</header>
+
+<main class="sheet">
+
+  <section class="panel p-features" aria-labelledby="h-features">
+    <h2 id="h-features">Trong BetweenUs có gì?</h2>
+    <p class="sub">Mỗi góc trong app là một cách để hai bạn hiểu nhau thêm một chút.</p>
+    <ul class="features">
+      <li><span class="ico honey"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg></span><div><b>Nhà mình</b><span>Cùng chăm ngôi nhà chung qua các trò chơi hai người.</span></div></li>
+      <li><span class="ico peony"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="3"/><path d="M12 15.5s-3-1.8-3-3.8c0-1 .8-1.7 1.7-1.7.6 0 1 .3 1.3.7.3-.4.7-.7 1.3-.7.9 0 1.7.7 1.7 1.7 0 2-3 3.8-3 3.8z"/></svg></span><div><b>Nhiệm vụ yêu thương</b><span>Rút thẻ nhiệm vụ nhỏ để làm cùng nhau.</span></div></li>
+      <li><span class="ico peony"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5v.4"/><circle cx="12" cy="17" r=".6" fill="currentColor"/></svg></span><div><b>Câu hỏi mỗi ngày</b><span>Mỗi ngày một câu hỏi để hiểu nhau thêm.</span></div></li>
+      <li><span class="ico honey"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 10h8M8 13h5"/></svg></span><div><b>Let's Talk</b><span>Gợi ý chủ đề cho những cuộc trò chuyện sâu hơn.</span></div></li>
+      <li><span class="ico honey"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="9" width="16" height="11" rx="2"/><path d="M12 9v11M4 13h16"/><path d="M12 9c-2-4-6-4-6-1.5S9 9 12 9zM12 9c2-4 6-4 6-1.5S15 9 12 9z"/></svg></span><div><b>Buổi hẹn trong mơ</b><span>Lên ý tưởng hẹn hò và gợi ý quà cho người ấy.</span></div></li>
+      <li><span class="ico peony"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/></svg></span><div><b>Sổ tay</b><span>Lưu lại sở thích và những điều quan trọng của người ấy.</span></div></li>
+    </ul>
+  </section>
+
+  <section class="panel p-steps" aria-labelledby="h-start">
+    <h2 id="h-start">Bắt đầu trong 3 bước</h2>
+    <p class="sub">BetweenUs cần cả hai người cùng có tài khoản.</p>
+    <ol class="steps">
+      <li><b>Tạo tài khoản</b><span>Đăng ký bằng email và trả lời vài câu hỏi làm quen.</span></li>
+      <li><b>Kết nối với người ấy</b><span>Gửi mã kết nối của bạn. Người ấy tạo tài khoản rồi bấm “Chấp nhận kết nối”.</span></li>
+      <li><b>Chơi trò đầu tiên cùng nhau</b><span>Sau đó mở Sổ tay xem hai bạn đã khám phá được gì về nhau.</span></li>
+    </ol>
+  </section>
+
+  <section class="panel p-install" aria-labelledby="h-install">
+    <h2 id="h-install"><span class="hico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#7A55E0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M12 9v6M9 12h6"/></svg></span>Thêm BetweenUs vào màn hình chính</h2>
+    <p class="sub">Không cần cài app. Thêm biểu tượng ra màn hình chính để lần sau mở nhanh như một ứng dụng.</p>
+    <div class="seg" role="tablist" aria-label="Chọn loại điện thoại">
+      <button role="tab" id="tab-ios" aria-selected="true" aria-controls="pane-ios">iPhone</button>
+      <button role="tab" id="tab-android" aria-selected="false" aria-controls="pane-android">Android</button>
+    </div>
+    <p class="sub" style="margin-top:-10px">Làm các bước này khi đang ở trong BetweenUs, không phải ở trang giới thiệu này.</p>
+    <div id="pane-ios" role="tabpanel" aria-labelledby="tab-ios">
+      <ol class="steps">
+        <li><b>Mở <a class="js-app-link" href="https://betweenus-mvp-8a77d.web.app">BetweenUs</a> bằng Safari</b></li>
+        <li><b>Bấm nút Chia sẻ</b><span>Ô vuông có mũi tên hướng lên, ở cuối màn hình.</span></li>
+        <li><b>Chọn “Thêm vào Màn hình chính” rồi bấm “Thêm”</b><span>Từ giờ mở BetweenUs từ biểu tượng mới.</span></li>
+      </ol>
+    </div>
+    <div id="pane-android" role="tabpanel" aria-labelledby="tab-android" hidden>
+      <ol class="steps">
+        <li><b>Mở <a class="js-app-link" href="https://betweenus-mvp-8a77d.web.app">BetweenUs</a> bằng Chrome</b></li>
+        <li><b>Bấm nút ⋮</b><span>Ở góc trên bên phải màn hình.</span></li>
+        <li><b>Chọn “Thêm vào màn hình chính” rồi bấm “Thêm”</b><span>Từ giờ mở BetweenUs từ biểu tượng mới.</span></li>
+      </ol>
+    </div>
+    <div class="hint">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.5"/></svg>
+      <div>Mở link từ Facebook, Messenger hoặc Zalo? Bấm <b>⋯</b> và chọn <b>Mở bằng trình duyệt</b>. Trình duyệt bên trong các app này có thể làm bạn bị đăng xuất.</div>
+    </div>
+  </section>
+
+  <section class="panel share-card" aria-labelledby="h-share">
+    <div class="share">
+      <div class="qr-frame">
+        <div id="qr" role="img" aria-label="Mã QR mở BetweenUs"></div>
+        <span class="qr-badge" aria-hidden="true"><svg viewBox="0 0 32 32"><rect width="32" height="32" rx="10" fill="#E2407F"/><path d="M16 24s-7.5-4.4-7.5-9.4C8.5 12 10.4 10 12.8 10c1.4 0 2.5.7 3.2 1.8.7-1.1 1.8-1.8 3.2-1.8 2.4 0 4.3 2 4.3 4.6C23.5 19.6 16 24 16 24z" fill="#fff"/></svg></span>
+      </div>
+      <div>
+        <h2 id="h-share">Gửi cho người ấy</h2>
+        <p class="sub" style="margin-bottom:6px">Đưa người ấy quét mã này, hoặc sao chép link rồi gửi qua Zalo, Messenger.</p>
+        <span class="url" id="app-url-text"></span>
+        <div class="btn-row">
+          <button class="btn primary" id="copy" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>Sao chép link</button>
+        </div>
+        <p class="status" id="status" aria-live="polite"></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel p-coin" aria-labelledby="h-coin">
+    <h2 id="h-coin"><span class="hico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#FFC21A"/><circle cx="12" cy="12" r="7" fill="none" stroke="#F08A00" stroke-width="1.6"/><path d="M12 15.5s-3-1.8-3-3.8c0-1 .8-1.7 1.7-1.7.6 0 1 .3 1.3.7.3-.4.7-.7 1.3-.7.9 0 1.7.7 1.7 1.7 0 2-3 3.8-3 3.8z" fill="#fff"/></svg></span>Về xu trong BetweenUs</h2>
+    <p class="sub">Xu dùng để mở thêm vật phẩm và quyền lợi trong app. Bạn trải nghiệm miễn phí được; nạp xu là hoàn toàn tự nguyện.</p>
+    <ul class="plain">
+      <li>Nạp xu bằng <b>chuyển khoản ngân hàng</b> qua mã QR hiện trong app.</li>
+      <li>Giữ nguyên <b>số tiền</b> và <b>nội dung chuyển khoản</b> để xu tự vào ví.</li>
+      <li>Sau 30 phút chưa thấy xu, nhắn <a class="js-contact" href="https://www.facebook.com/share/1CTCByV44X/" target="_blank" rel="noopener">fanpage BetweenUs</a> kèm ảnh giao dịch.</li>
+    </ul>
+  </section>
+
+  <section class="panel p-data" aria-labelledby="h-data">
+    <h2 id="h-data"><span class="hico" aria-hidden="true" style="background:#FFF0F6"><svg viewBox="0 0 24 24" fill="none" stroke="#E2407F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10" width="14" height="10" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></span>Dữ liệu của bạn</h2>
+    <ul class="plain">
+      <li>BetweenUs lưu email, thông tin hồ sơ, câu trả lời trong trò chơi và Sổ tay để app hoạt động và hiển thị cho hai bạn.</li>
+      <li>Muốn xóa tài khoản và dữ liệu, nhắn cho nhóm qua <a class="js-contact" href="https://www.facebook.com/share/1CTCByV44X/" target="_blank" rel="noopener">fanpage BetweenUs</a>.</li>
+    </ul>
+    <p class="fine">BetweenUs là sản phẩm thử nghiệm của một nhóm sinh viên. Việc tham gia hoàn toàn tự nguyện.</p>
+  </section>
+
+</main>
+
+<footer>
+  © 2026 BetweenUs. Có câu hỏi? Nhắn <a class="js-contact" href="https://www.facebook.com/share/1CTCByV44X/" target="_blank" rel="noopener">fanpage</a> nhé.
+</footer>
+
+<script>
+/* QRCode for JavaScript - (c) 2009 Kazuhiko Arase - MIT license - http://www.d-project.com/ */
+var QRLib=(function(){var M={};function req(p){return M[p.replace('./','')]}
+(function(){var module={exports:{}};var require=req;module.exports = {
+    MODE_NUMBER :       1 << 0,
+    MODE_ALPHA_NUM :    1 << 1,
+    MODE_8BIT_BYTE :    1 << 2,
+    MODE_KANJI :        1 << 3
+};
+
+M['QRMode']=module.exports;})();
+(function(){var module={exports:{}};var require=req;module.exports = {
+	L : 1,
+	M : 0,
+	Q : 3,
+	H : 2
+};
+
+
+M['QRErrorCorrectLevel']=module.exports;})();
+(function(){var module={exports:{}};var require=req;module.exports = {
+	PATTERN000 : 0,
+	PATTERN001 : 1,
+	PATTERN010 : 2,
+	PATTERN011 : 3,
+	PATTERN100 : 4,
+	PATTERN101 : 5,
+	PATTERN110 : 6,
+	PATTERN111 : 7
+};
+
+M['QRMaskPattern']=module.exports;})();
+(function(){var module={exports:{}};var require=req;var QRMath = {
+
+	glog : function(n) {
+	
+		if (n < 1) {
+			throw new Error("glog(" + n + ")");
+		}
+		
+		return QRMath.LOG_TABLE[n];
+	},
+	
+	gexp : function(n) {
+	
+		while (n < 0) {
+			n += 255;
+		}
+	
+		while (n >= 256) {
+			n -= 255;
+		}
+	
+		return QRMath.EXP_TABLE[n];
+	},
+	
+	EXP_TABLE : new Array(256),
+	
+	LOG_TABLE : new Array(256)
+
+};
+	
+for (var i = 0; i < 8; i++) {
+	QRMath.EXP_TABLE[i] = 1 << i;
+}
+for (var i = 8; i < 256; i++) {
+	QRMath.EXP_TABLE[i] = QRMath.EXP_TABLE[i - 4]
+		^ QRMath.EXP_TABLE[i - 5]
+		^ QRMath.EXP_TABLE[i - 6]
+		^ QRMath.EXP_TABLE[i - 8];
+}
+for (var i = 0; i < 255; i++) {
+	QRMath.LOG_TABLE[QRMath.EXP_TABLE[i] ] = i;
+}
+
+module.exports = QRMath;
+
+M['QRMath']=module.exports;})();
+(function(){var module={exports:{}};var require=req;var QRMath = require('./QRMath');
+
+function QRPolynomial(num, shift) {
+	if (num.length === undefined) {
+		throw new Error(num.length + "/" + shift);
+	}
+
+	var offset = 0;
+
+	while (offset < num.length && num[offset] === 0) {
+		offset++;
+	}
+
+	this.num = new Array(num.length - offset + shift);
+	for (var i = 0; i < num.length - offset; i++) {
+		this.num[i] = num[i + offset];
+	}
+}
+
+QRPolynomial.prototype = {
+
+	get : function(index) {
+		return this.num[index];
+	},
+	
+	getLength : function() {
+		return this.num.length;
+	},
+	
+	multiply : function(e) {
+	
+		var num = new Array(this.getLength() + e.getLength() - 1);
+	
+		for (var i = 0; i < this.getLength(); i++) {
+			for (var j = 0; j < e.getLength(); j++) {
+				num[i + j] ^= QRMath.gexp(QRMath.glog(this.get(i) ) + QRMath.glog(e.get(j) ) );
+			}
+		}
+	
+		return new QRPolynomial(num, 0);
+	},
+	
+	mod : function(e) {
+	
+		if (this.getLength() - e.getLength() < 0) {
+			return this;
+		}
+	
+		var ratio = QRMath.glog(this.get(0) ) - QRMath.glog(e.get(0) );
+	
+		var num = new Array(this.getLength() );
+		
+		for (var i = 0; i < this.getLength(); i++) {
+			num[i] = this.get(i);
+		}
+		
+		for (var x = 0; x < e.getLength(); x++) {
+			num[x] ^= QRMath.gexp(QRMath.glog(e.get(x) ) + ratio);
+		}
+	
+		// recursive call
+		return new QRPolynomial(num, 0).mod(e);
+	}
+};
+
+module.exports = QRPolynomial;
+
+M['QRPolynomial']=module.exports;})();
+(function(){var module={exports:{}};var require=req;var QRMode = require('./QRMode');
+var QRPolynomial = require('./QRPolynomial');
+var QRMath = require('./QRMath');
+var QRMaskPattern = require('./QRMaskPattern');
+
+var QRUtil = {
+
+    PATTERN_POSITION_TABLE : [
+        [],
+        [6, 18],
+        [6, 22],
+        [6, 26],
+        [6, 30],
+        [6, 34],
+        [6, 22, 38],
+        [6, 24, 42],
+        [6, 26, 46],
+        [6, 28, 50],
+        [6, 30, 54],        
+        [6, 32, 58],
+        [6, 34, 62],
+        [6, 26, 46, 66],
+        [6, 26, 48, 70],
+        [6, 26, 50, 74],
+        [6, 30, 54, 78],
+        [6, 30, 56, 82],
+        [6, 30, 58, 86],
+        [6, 34, 62, 90],
+        [6, 28, 50, 72, 94],
+        [6, 26, 50, 74, 98],
+        [6, 30, 54, 78, 102],
+        [6, 28, 54, 80, 106],
+        [6, 32, 58, 84, 110],
+        [6, 30, 58, 86, 114],
+        [6, 34, 62, 90, 118],
+        [6, 26, 50, 74, 98, 122],
+        [6, 30, 54, 78, 102, 126],
+        [6, 26, 52, 78, 104, 130],
+        [6, 30, 56, 82, 108, 134],
+        [6, 34, 60, 86, 112, 138],
+        [6, 30, 58, 86, 114, 142],
+        [6, 34, 62, 90, 118, 146],
+        [6, 30, 54, 78, 102, 126, 150],
+        [6, 24, 50, 76, 102, 128, 154],
+        [6, 28, 54, 80, 106, 132, 158],
+        [6, 32, 58, 84, 110, 136, 162],
+        [6, 26, 54, 82, 110, 138, 166],
+        [6, 30, 58, 86, 114, 142, 170]
+    ],
+
+    G15 : (1 << 10) | (1 << 8) | (1 << 5) | (1 << 4) | (1 << 2) | (1 << 1) | (1 << 0),
+    G18 : (1 << 12) | (1 << 11) | (1 << 10) | (1 << 9) | (1 << 8) | (1 << 5) | (1 << 2) | (1 << 0),
+    G15_MASK : (1 << 14) | (1 << 12) | (1 << 10)    | (1 << 4) | (1 << 1),
+
+    getBCHTypeInfo : function(data) {
+        var d = data << 10;
+        while (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G15) >= 0) {
+            d ^= (QRUtil.G15 << (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G15) ) );    
+        }
+        return ( (data << 10) | d) ^ QRUtil.G15_MASK;
+    },
+
+    getBCHTypeNumber : function(data) {
+        var d = data << 12;
+        while (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G18) >= 0) {
+            d ^= (QRUtil.G18 << (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G18) ) );    
+        }
+        return (data << 12) | d;
+    },
+
+    getBCHDigit : function(data) {
+
+        var digit = 0;
+
+        while (data !== 0) {
+            digit++;
+            data >>>= 1;
+        }
+
+        return digit;
+    },
+
+    getPatternPosition : function(typeNumber) {
+        return QRUtil.PATTERN_POSITION_TABLE[typeNumber - 1];
+    },
+
+    getMask : function(maskPattern, i, j) {
+        
+        switch (maskPattern) {
+            
+        case QRMaskPattern.PATTERN000 : return (i + j) % 2 === 0;
+        case QRMaskPattern.PATTERN001 : return i % 2 === 0;
+        case QRMaskPattern.PATTERN010 : return j % 3 === 0;
+        case QRMaskPattern.PATTERN011 : return (i + j) % 3 === 0;
+        case QRMaskPattern.PATTERN100 : return (Math.floor(i / 2) + Math.floor(j / 3) ) % 2 === 0;
+        case QRMaskPattern.PATTERN101 : return (i * j) % 2 + (i * j) % 3 === 0;
+        case QRMaskPattern.PATTERN110 : return ( (i * j) % 2 + (i * j) % 3) % 2 === 0;
+        case QRMaskPattern.PATTERN111 : return ( (i * j) % 3 + (i + j) % 2) % 2 === 0;
+
+        default :
+            throw new Error("bad maskPattern:" + maskPattern);
+        }
+    },
+
+    getErrorCorrectPolynomial : function(errorCorrectLength) {
+
+        var a = new QRPolynomial([1], 0);
+
+        for (var i = 0; i < errorCorrectLength; i++) {
+            a = a.multiply(new QRPolynomial([1, QRMath.gexp(i)], 0) );
+        }
+
+        return a;
+    },
+
+    getLengthInBits : function(mode, type) {
+
+        if (1 <= type && type < 10) {
+
+            // 1 - 9
+
+            switch(mode) {
+            case QRMode.MODE_NUMBER     : return 10;
+            case QRMode.MODE_ALPHA_NUM  : return 9;
+            case QRMode.MODE_8BIT_BYTE  : return 8;
+            case QRMode.MODE_KANJI      : return 8;
+            default :
+                throw new Error("mode:" + mode);
+            }
+
+        } else if (type < 27) {
+
+            // 10 - 26
+
+            switch(mode) {
+            case QRMode.MODE_NUMBER     : return 12;
+            case QRMode.MODE_ALPHA_NUM  : return 11;
+            case QRMode.MODE_8BIT_BYTE  : return 16;
+            case QRMode.MODE_KANJI      : return 10;
+            default :
+                throw new Error("mode:" + mode);
+            }
+
+        } else if (type < 41) {
+
+            // 27 - 40
+
+            switch(mode) {
+            case QRMode.MODE_NUMBER     : return 14;
+            case QRMode.MODE_ALPHA_NUM  : return 13;
+            case QRMode.MODE_8BIT_BYTE  : return 16;
+            case QRMode.MODE_KANJI      : return 12;
+            default :
+                throw new Error("mode:" + mode);
+            }
+
+        } else {
+            throw new Error("type:" + type);
+        }
+    },
+
+    getLostPoint : function(qrCode) {
+        
+        var moduleCount = qrCode.getModuleCount();
+        var lostPoint = 0;
+        var row = 0; 
+        var col = 0;
+
+        
+        // LEVEL1
+        
+        for (row = 0; row < moduleCount; row++) {
+
+            for (col = 0; col < moduleCount; col++) {
+
+                var sameCount = 0;
+                var dark = qrCode.isDark(row, col);
+
+                for (var r = -1; r <= 1; r++) {
+
+                    if (row + r < 0 || moduleCount <= row + r) {
+                        continue;
+                    }
+
+                    for (var c = -1; c <= 1; c++) {
+
+                        if (col + c < 0 || moduleCount <= col + c) {
+                            continue;
+                        }
+
+                        if (r === 0 && c === 0) {
+                            continue;
+                        }
+
+                        if (dark === qrCode.isDark(row + r, col + c) ) {
+                            sameCount++;
+                        }
+                    }
+                }
+
+                if (sameCount > 5) {
+                    lostPoint += (3 + sameCount - 5);
+                }
+            }
+        }
+
+        // LEVEL2
+
+        for (row = 0; row < moduleCount - 1; row++) {
+            for (col = 0; col < moduleCount - 1; col++) {
+                var count = 0;
+                if (qrCode.isDark(row,     col    ) ) count++;
+                if (qrCode.isDark(row + 1, col    ) ) count++;
+                if (qrCode.isDark(row,     col + 1) ) count++;
+                if (qrCode.isDark(row + 1, col + 1) ) count++;
+                if (count === 0 || count === 4) {
+                    lostPoint += 3;
+                }
+            }
+        }
+
+        // LEVEL3
+
+        for (row = 0; row < moduleCount; row++) {
+            for (col = 0; col < moduleCount - 6; col++) {
+                if (qrCode.isDark(row, col) && 
+                        !qrCode.isDark(row, col + 1) && 
+                         qrCode.isDark(row, col + 2) && 
+                         qrCode.isDark(row, col + 3) && 
+                         qrCode.isDark(row, col + 4) && 
+                        !qrCode.isDark(row, col + 5) && 
+                         qrCode.isDark(row, col + 6) ) {
+                    lostPoint += 40;
+                }
+            }
+        }
+
+        for (col = 0; col < moduleCount; col++) {
+            for (row = 0; row < moduleCount - 6; row++) {
+                if (qrCode.isDark(row, col) &&
+                        !qrCode.isDark(row + 1, col) &&
+                         qrCode.isDark(row + 2, col) &&
+                         qrCode.isDark(row + 3, col) &&
+                         qrCode.isDark(row + 4, col) &&
+                        !qrCode.isDark(row + 5, col) &&
+                         qrCode.isDark(row + 6, col) ) {
+                    lostPoint += 40;
+                }
+            }
+        }
+
+        // LEVEL4
+        
+        var darkCount = 0;
+
+        for (col = 0; col < moduleCount; col++) {
+            for (row = 0; row < moduleCount; row++) {
+                if (qrCode.isDark(row, col) ) {
+                    darkCount++;
+                }
+            }
+        }
+        
+        var ratio = Math.abs(100 * darkCount / moduleCount / moduleCount - 50) / 5;
+        lostPoint += ratio * 10;
+
+        return lostPoint;       
+    }
+
+};
+
+module.exports = QRUtil;
+
+M['QRUtil']=module.exports;})();
+(function(){var module={exports:{}};var require=req;var QRMode = require('./QRMode');
+
+function QR8bitByte(data) {
+	this.mode = QRMode.MODE_8BIT_BYTE;
+	this.data = data;
+}
+
+QR8bitByte.prototype = {
+
+	getLength : function() {
+		return this.data.length;
+	},
+	
+	write : function(buffer) {
+		for (var i = 0; i < this.data.length; i++) {
+			// not JIS ...
+			buffer.put(this.data.charCodeAt(i), 8);
+		}
+	}
+};
+
+module.exports = QR8bitByte;
+
+M['QR8bitByte']=module.exports;})();
+(function(){var module={exports:{}};var require=req;var QRErrorCorrectLevel = require('./QRErrorCorrectLevel');
+
+function QRRSBlock(totalCount, dataCount) {
+	this.totalCount = totalCount;
+	this.dataCount  = dataCount;
+}
+
+QRRSBlock.RS_BLOCK_TABLE = [
+
+	// L
+	// M
+	// Q
+	// H
+
+	// 1
+	[1, 26, 19],
+	[1, 26, 16],
+	[1, 26, 13],
+	[1, 26, 9],
+	
+	// 2
+	[1, 44, 34],
+	[1, 44, 28],
+	[1, 44, 22],
+	[1, 44, 16],
+
+	// 3
+	[1, 70, 55],
+	[1, 70, 44],
+	[2, 35, 17],
+	[2, 35, 13],
+
+	// 4		
+	[1, 100, 80],
+	[2, 50, 32],
+	[2, 50, 24],
+	[4, 25, 9],
+	
+	// 5
+	[1, 134, 108],
+	[2, 67, 43],
+	[2, 33, 15, 2, 34, 16],
+	[2, 33, 11, 2, 34, 12],
+	
+	// 6
+	[2, 86, 68],
+	[4, 43, 27],
+	[4, 43, 19],
+	[4, 43, 15],
+	
+	// 7		
+	[2, 98, 78],
+	[4, 49, 31],
+	[2, 32, 14, 4, 33, 15],
+	[4, 39, 13, 1, 40, 14],
+	
+	// 8
+	[2, 121, 97],
+	[2, 60, 38, 2, 61, 39],
+	[4, 40, 18, 2, 41, 19],
+	[4, 40, 14, 2, 41, 15],
+	
+	// 9
+	[2, 146, 116],
+	[3, 58, 36, 2, 59, 37],
+	[4, 36, 16, 4, 37, 17],
+	[4, 36, 12, 4, 37, 13],
+	
+	// 10		
+	[2, 86, 68, 2, 87, 69],
+	[4, 69, 43, 1, 70, 44],
+	[6, 43, 19, 2, 44, 20],
+	[6, 43, 15, 2, 44, 16],
+
+	// 11
+	[4, 101, 81],
+	[1, 80, 50, 4, 81, 51],
+	[4, 50, 22, 4, 51, 23],
+	[3, 36, 12, 8, 37, 13],
+
+	// 12
+	[2, 116, 92, 2, 117, 93],
+	[6, 58, 36, 2, 59, 37],
+	[4, 46, 20, 6, 47, 21],
+	[7, 42, 14, 4, 43, 15],
+
+	// 13
+	[4, 133, 107],
+	[8, 59, 37, 1, 60, 38],
+	[8, 44, 20, 4, 45, 21],
+	[12, 33, 11, 4, 34, 12],
+
+	// 14
+	[3, 145, 115, 1, 146, 116],
+	[4, 64, 40, 5, 65, 41],
+	[11, 36, 16, 5, 37, 17],
+	[11, 36, 12, 5, 37, 13],
+
+	// 15
+	[5, 109, 87, 1, 110, 88],
+	[5, 65, 41, 5, 66, 42],
+	[5, 54, 24, 7, 55, 25],
+	[11, 36, 12],
+
+	// 16
+	[5, 122, 98, 1, 123, 99],
+	[7, 73, 45, 3, 74, 46],
+	[15, 43, 19, 2, 44, 20],
+	[3, 45, 15, 13, 46, 16],
+
+	// 17
+	[1, 135, 107, 5, 136, 108],
+	[10, 74, 46, 1, 75, 47],
+	[1, 50, 22, 15, 51, 23],
+	[2, 42, 14, 17, 43, 15],
+
+	// 18
+	[5, 150, 120, 1, 151, 121],
+	[9, 69, 43, 4, 70, 44],
+	[17, 50, 22, 1, 51, 23],
+	[2, 42, 14, 19, 43, 15],
+
+	// 19
+	[3, 141, 113, 4, 142, 114],
+	[3, 70, 44, 11, 71, 45],
+	[17, 47, 21, 4, 48, 22],
+	[9, 39, 13, 16, 40, 14],
+
+	// 20
+	[3, 135, 107, 5, 136, 108],
+	[3, 67, 41, 13, 68, 42],
+	[15, 54, 24, 5, 55, 25],
+	[15, 43, 15, 10, 44, 16],
+
+	// 21
+	[4, 144, 116, 4, 145, 117],
+	[17, 68, 42],
+	[17, 50, 22, 6, 51, 23],
+	[19, 46, 16, 6, 47, 17],
+
+	// 22
+	[2, 139, 111, 7, 140, 112],
+	[17, 74, 46],
+	[7, 54, 24, 16, 55, 25],
+	[34, 37, 13],
+
+	// 23
+	[4, 151, 121, 5, 152, 122],
+	[4, 75, 47, 14, 76, 48],
+	[11, 54, 24, 14, 55, 25],
+	[16, 45, 15, 14, 46, 16],
+
+	// 24
+	[6, 147, 117, 4, 148, 118],
+	[6, 73, 45, 14, 74, 46],
+	[11, 54, 24, 16, 55, 25],
+	[30, 46, 16, 2, 47, 17],
+
+	// 25
+	[8, 132, 106, 4, 133, 107],
+	[8, 75, 47, 13, 76, 48],
+	[7, 54, 24, 22, 55, 25],
+	[22, 45, 15, 13, 46, 16],
+
+	// 26
+	[10, 142, 114, 2, 143, 115],
+	[19, 74, 46, 4, 75, 47],
+	[28, 50, 22, 6, 51, 23],
+	[33, 46, 16, 4, 47, 17],
+
+	// 27
+	[8, 152, 122, 4, 153, 123],
+	[22, 73, 45, 3, 74, 46],
+	[8, 53, 23, 26, 54, 24],
+	[12, 45, 15, 28, 46, 16],
+
+	// 28
+	[3, 147, 117, 10, 148, 118],
+	[3, 73, 45, 23, 74, 46],
+	[4, 54, 24, 31, 55, 25],
+	[11, 45, 15, 31, 46, 16],
+
+	// 29
+	[7, 146, 116, 7, 147, 117],
+	[21, 73, 45, 7, 74, 46],
+	[1, 53, 23, 37, 54, 24],
+	[19, 45, 15, 26, 46, 16],
+
+	// 30
+	[5, 145, 115, 10, 146, 116],
+	[19, 75, 47, 10, 76, 48],
+	[15, 54, 24, 25, 55, 25],
+	[23, 45, 15, 25, 46, 16],
+
+	// 31
+	[13, 145, 115, 3, 146, 116],
+	[2, 74, 46, 29, 75, 47],
+	[42, 54, 24, 1, 55, 25],
+	[23, 45, 15, 28, 46, 16],
+
+	// 32
+	[17, 145, 115],
+	[10, 74, 46, 23, 75, 47],
+	[10, 54, 24, 35, 55, 25],
+	[19, 45, 15, 35, 46, 16],
+
+	// 33
+	[17, 145, 115, 1, 146, 116],
+	[14, 74, 46, 21, 75, 47],
+	[29, 54, 24, 19, 55, 25],
+	[11, 45, 15, 46, 46, 16],
+
+	// 34
+	[13, 145, 115, 6, 146, 116],
+	[14, 74, 46, 23, 75, 47],
+	[44, 54, 24, 7, 55, 25],
+	[59, 46, 16, 1, 47, 17],
+
+	// 35
+	[12, 151, 121, 7, 152, 122],
+	[12, 75, 47, 26, 76, 48],
+	[39, 54, 24, 14, 55, 25],
+	[22, 45, 15, 41, 46, 16],
+
+	// 36
+	[6, 151, 121, 14, 152, 122],
+	[6, 75, 47, 34, 76, 48],
+	[46, 54, 24, 10, 55, 25],
+	[2, 45, 15, 64, 46, 16],
+
+	// 37
+	[17, 152, 122, 4, 153, 123],
+	[29, 74, 46, 14, 75, 47],
+	[49, 54, 24, 10, 55, 25],
+	[24, 45, 15, 46, 46, 16],
+
+	// 38
+	[4, 152, 122, 18, 153, 123],
+	[13, 74, 46, 32, 75, 47],
+	[48, 54, 24, 14, 55, 25],
+	[42, 45, 15, 32, 46, 16],
+
+	// 39
+	[20, 147, 117, 4, 148, 118],
+	[40, 75, 47, 7, 76, 48],
+	[43, 54, 24, 22, 55, 25],
+	[10, 45, 15, 67, 46, 16],
+
+	// 40
+	[19, 148, 118, 6, 149, 119],
+	[18, 75, 47, 31, 76, 48],
+	[34, 54, 24, 34, 55, 25],
+	[20, 45, 15, 61, 46, 16]
+];
+
+QRRSBlock.getRSBlocks = function(typeNumber, errorCorrectLevel) {
+	
+	var rsBlock = QRRSBlock.getRsBlockTable(typeNumber, errorCorrectLevel);
+	
+	if (rsBlock === undefined) {
+		throw new Error("bad rs block @ typeNumber:" + typeNumber + "/errorCorrectLevel:" + errorCorrectLevel);
+	}
+
+	var length = rsBlock.length / 3;
+	
+	var list = [];
+	
+	for (var i = 0; i < length; i++) {
+
+		var count = rsBlock[i * 3 + 0];
+		var totalCount = rsBlock[i * 3 + 1];
+		var dataCount  = rsBlock[i * 3 + 2];
+
+		for (var j = 0; j < count; j++) {
+			list.push(new QRRSBlock(totalCount, dataCount) );	
+		}
+	}
+	
+	return list;
+};
+
+QRRSBlock.getRsBlockTable = function(typeNumber, errorCorrectLevel) {
+
+	switch(errorCorrectLevel) {
+	case QRErrorCorrectLevel.L :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 0];
+	case QRErrorCorrectLevel.M :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 1];
+	case QRErrorCorrectLevel.Q :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 2];
+	case QRErrorCorrectLevel.H :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 3];
+	default :
+		return undefined;
+	}
+};
+
+module.exports = QRRSBlock;
+
+M['QRRSBlock']=module.exports;})();
+(function(){var module={exports:{}};var require=req;function QRBitBuffer() {
+	this.buffer = [];
+	this.length = 0;
+}
+
+QRBitBuffer.prototype = {
+
+	get : function(index) {
+		var bufIndex = Math.floor(index / 8);
+		return ( (this.buffer[bufIndex] >>> (7 - index % 8) ) & 1) == 1;
+	},
+	
+	put : function(num, length) {
+		for (var i = 0; i < length; i++) {
+			this.putBit( ( (num >>> (length - i - 1) ) & 1) == 1);
+		}
+	},
+	
+	getLengthInBits : function() {
+		return this.length;
+	},
+	
+	putBit : function(bit) {
+	
+		var bufIndex = Math.floor(this.length / 8);
+		if (this.buffer.length <= bufIndex) {
+			this.buffer.push(0);
+		}
+	
+		if (bit) {
+			this.buffer[bufIndex] |= (0x80 >>> (this.length % 8) );
+		}
+	
+		this.length++;
+	}
+};
+
+module.exports = QRBitBuffer;
+
+M['QRBitBuffer']=module.exports;})();
+(function(){var module={exports:{}};var require=req;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+var QR8bitByte = require('./QR8bitByte');
+var QRUtil = require('./QRUtil');
+var QRPolynomial = require('./QRPolynomial');
+var QRRSBlock = require('./QRRSBlock');
+var QRBitBuffer = require('./QRBitBuffer');
+
+function QRCode(typeNumber, errorCorrectLevel) {
+	this.typeNumber = typeNumber;
+	this.errorCorrectLevel = errorCorrectLevel;
+	this.modules = null;
+	this.moduleCount = 0;
+	this.dataCache = null;
+	this.dataList = [];
+}
+
+QRCode.prototype = {
+	
+	addData : function(data) {
+		var newData = new QR8bitByte(data);
+		this.dataList.push(newData);
+		this.dataCache = null;
+	},
+	
+	isDark : function(row, col) {
+		if (row < 0 || this.moduleCount <= row || col < 0 || this.moduleCount <= col) {
+			throw new Error(row + "," + col);
+		}
+		return this.modules[row][col];
+	},
+
+	getModuleCount : function() {
+		return this.moduleCount;
+	},
+	
+	make : function() {
+		// Calculate automatically typeNumber if provided is < 1
+		if (this.typeNumber < 1 ){
+			var typeNumber = 1;
+			for (typeNumber = 1; typeNumber < 40; typeNumber++) {
+				var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, this.errorCorrectLevel);
+
+				var buffer = new QRBitBuffer();
+				var totalDataCount = 0;
+				for (var i = 0; i < rsBlocks.length; i++) {
+					totalDataCount += rsBlocks[i].dataCount;
+				}
+
+				for (var x = 0; x < this.dataList.length; x++) {
+					var data = this.dataList[x];
+					buffer.put(data.mode, 4);
+					buffer.put(data.getLength(), QRUtil.getLengthInBits(data.mode, typeNumber) );
+					data.write(buffer);
+				}
+				if (buffer.getLengthInBits() <= totalDataCount * 8)
+					break;
+			}
+			this.typeNumber = typeNumber;
+		}
+		this.makeImpl(false, this.getBestMaskPattern() );
+	},
+	
+	makeImpl : function(test, maskPattern) {
+		
+		this.moduleCount = this.typeNumber * 4 + 17;
+		this.modules = new Array(this.moduleCount);
+		
+		for (var row = 0; row < this.moduleCount; row++) {
+			
+			this.modules[row] = new Array(this.moduleCount);
+			
+			for (var col = 0; col < this.moduleCount; col++) {
+				this.modules[row][col] = null;//(col + row) % 3;
+			}
+		}
+	
+		this.setupPositionProbePattern(0, 0);
+		this.setupPositionProbePattern(this.moduleCount - 7, 0);
+		this.setupPositionProbePattern(0, this.moduleCount - 7);
+		this.setupPositionAdjustPattern();
+		this.setupTimingPattern();
+		this.setupTypeInfo(test, maskPattern);
+		
+		if (this.typeNumber >= 7) {
+			this.setupTypeNumber(test);
+		}
+	
+		if (this.dataCache === null) {
+			this.dataCache = QRCode.createData(this.typeNumber, this.errorCorrectLevel, this.dataList);
+		}
+	
+		this.mapData(this.dataCache, maskPattern);
+	},
+
+	setupPositionProbePattern : function(row, col)  {
+		
+		for (var r = -1; r <= 7; r++) {
+			
+			if (row + r <= -1 || this.moduleCount <= row + r) continue;
+			
+			for (var c = -1; c <= 7; c++) {
+				
+				if (col + c <= -1 || this.moduleCount <= col + c) continue;
+				
+				if ( (0 <= r && r <= 6 && (c === 0 || c === 6) ) || 
+                     (0 <= c && c <= 6 && (r === 0 || r === 6) ) || 
+                     (2 <= r && r <= 4 && 2 <= c && c <= 4) ) {
+					this.modules[row + r][col + c] = true;
+				} else {
+					this.modules[row + r][col + c] = false;
+				}
+			}		
+		}		
+	},
+	
+	getBestMaskPattern : function() {
+	
+		var minLostPoint = 0;
+		var pattern = 0;
+	
+		for (var i = 0; i < 8; i++) {
+			
+			this.makeImpl(true, i);
+	
+			var lostPoint = QRUtil.getLostPoint(this);
+	
+			if (i === 0 || minLostPoint >  lostPoint) {
+				minLostPoint = lostPoint;
+				pattern = i;
+			}
+		}
+	
+		return pattern;
+	},
+	
+	createMovieClip : function(target_mc, instance_name, depth) {
+	
+		var qr_mc = target_mc.createEmptyMovieClip(instance_name, depth);
+		var cs = 1;
+	
+		this.make();
+
+		for (var row = 0; row < this.modules.length; row++) {
+			
+			var y = row * cs;
+			
+			for (var col = 0; col < this.modules[row].length; col++) {
+	
+				var x = col * cs;
+				var dark = this.modules[row][col];
+			
+				if (dark) {
+					qr_mc.beginFill(0, 100);
+					qr_mc.moveTo(x, y);
+					qr_mc.lineTo(x + cs, y);
+					qr_mc.lineTo(x + cs, y + cs);
+					qr_mc.lineTo(x, y + cs);
+					qr_mc.endFill();
+				}
+			}
+		}
+		
+		return qr_mc;
+	},
+
+	setupTimingPattern : function() {
+		
+		for (var r = 8; r < this.moduleCount - 8; r++) {
+			if (this.modules[r][6] !== null) {
+				continue;
+			}
+			this.modules[r][6] = (r % 2 === 0);
+		}
+	
+		for (var c = 8; c < this.moduleCount - 8; c++) {
+			if (this.modules[6][c] !== null) {
+				continue;
+			}
+			this.modules[6][c] = (c % 2 === 0);
+		}
+	},
+	
+	setupPositionAdjustPattern : function() {
+	
+		var pos = QRUtil.getPatternPosition(this.typeNumber);
+		
+		for (var i = 0; i < pos.length; i++) {
+		
+			for (var j = 0; j < pos.length; j++) {
+			
+				var row = pos[i];
+				var col = pos[j];
+				
+				if (this.modules[row][col] !== null) {
+					continue;
+				}
+				
+				for (var r = -2; r <= 2; r++) {
+				
+					for (var c = -2; c <= 2; c++) {
+					
+						if (Math.abs(r) === 2 || 
+                            Math.abs(c) === 2 ||
+                            (r === 0 && c === 0) ) {
+							this.modules[row + r][col + c] = true;
+						} else {
+							this.modules[row + r][col + c] = false;
+						}
+					}
+				}
+			}
+		}
+	},
+	
+	setupTypeNumber : function(test) {
+	
+		var bits = QRUtil.getBCHTypeNumber(this.typeNumber);
+        var mod;
+	
+		for (var i = 0; i < 18; i++) {
+			mod = (!test && ( (bits >> i) & 1) === 1);
+			this.modules[Math.floor(i / 3)][i % 3 + this.moduleCount - 8 - 3] = mod;
+		}
+	
+		for (var x = 0; x < 18; x++) {
+			mod = (!test && ( (bits >> x) & 1) === 1);
+			this.modules[x % 3 + this.moduleCount - 8 - 3][Math.floor(x / 3)] = mod;
+		}
+	},
+	
+	setupTypeInfo : function(test, maskPattern) {
+	
+		var data = (this.errorCorrectLevel << 3) | maskPattern;
+		var bits = QRUtil.getBCHTypeInfo(data);
+        var mod;
+	
+		// vertical		
+		for (var v = 0; v < 15; v++) {
+	
+			mod = (!test && ( (bits >> v) & 1) === 1);
+	
+			if (v < 6) {
+				this.modules[v][8] = mod;
+			} else if (v < 8) {
+				this.modules[v + 1][8] = mod;
+			} else {
+				this.modules[this.moduleCount - 15 + v][8] = mod;
+			}
+		}
+	
+		// horizontal
+		for (var h = 0; h < 15; h++) {
+	
+			mod = (!test && ( (bits >> h) & 1) === 1);
+			
+			if (h < 8) {
+				this.modules[8][this.moduleCount - h - 1] = mod;
+			} else if (h < 9) {
+				this.modules[8][15 - h - 1 + 1] = mod;
+			} else {
+				this.modules[8][15 - h - 1] = mod;
+			}
+		}
+	
+		// fixed module
+		this.modules[this.moduleCount - 8][8] = (!test);
+	
+	},
+	
+	mapData : function(data, maskPattern) {
+		
+		var inc = -1;
+		var row = this.moduleCount - 1;
+		var bitIndex = 7;
+		var byteIndex = 0;
+		
+		for (var col = this.moduleCount - 1; col > 0; col -= 2) {
+	
+			if (col === 6) col--;
+	
+			while (true) {
+	
+				for (var c = 0; c < 2; c++) {
+					
+					if (this.modules[row][col - c] === null) {
+						
+						var dark = false;
+	
+						if (byteIndex < data.length) {
+							dark = ( ( (data[byteIndex] >>> bitIndex) & 1) === 1);
+						}
+	
+						var mask = QRUtil.getMask(maskPattern, row, col - c);
+	
+						if (mask) {
+							dark = !dark;
+						}
+						
+						this.modules[row][col - c] = dark;
+						bitIndex--;
+	
+						if (bitIndex === -1) {
+							byteIndex++;
+							bitIndex = 7;
+						}
+					}
+				}
+								
+				row += inc;
+	
+				if (row < 0 || this.moduleCount <= row) {
+					row -= inc;
+					inc = -inc;
+					break;
+				}
+			}
+		}
+		
+	}
+
+};
+
+QRCode.PAD0 = 0xEC;
+QRCode.PAD1 = 0x11;
+
+QRCode.createData = function(typeNumber, errorCorrectLevel, dataList) {
+	
+	var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, errorCorrectLevel);
+	
+	var buffer = new QRBitBuffer();
+	
+	for (var i = 0; i < dataList.length; i++) {
+		var data = dataList[i];
+		buffer.put(data.mode, 4);
+		buffer.put(data.getLength(), QRUtil.getLengthInBits(data.mode, typeNumber) );
+		data.write(buffer);
+	}
+
+	// calc num max data.
+	var totalDataCount = 0;
+	for (var x = 0; x < rsBlocks.length; x++) {
+		totalDataCount += rsBlocks[x].dataCount;
+	}
+
+	if (buffer.getLengthInBits() > totalDataCount * 8) {
+		throw new Error("code length overflow. (" + 
+            buffer.getLengthInBits() + 
+            ">" +  
+            totalDataCount * 8 + 
+            ")");
+	}
+
+	// end code
+	if (buffer.getLengthInBits() + 4 <= totalDataCount * 8) {
+		buffer.put(0, 4);
+	}
+
+	// padding
+	while (buffer.getLengthInBits() % 8 !== 0) {
+		buffer.putBit(false);
+	}
+
+	// padding
+	while (true) {
+		
+		if (buffer.getLengthInBits() >= totalDataCount * 8) {
+			break;
+		}
+		buffer.put(QRCode.PAD0, 8);
+		
+		if (buffer.getLengthInBits() >= totalDataCount * 8) {
+			break;
+		}
+		buffer.put(QRCode.PAD1, 8);
+	}
+
+	return QRCode.createBytes(buffer, rsBlocks);
+};
+
+QRCode.createBytes = function(buffer, rsBlocks) {
+
+	var offset = 0;
+	
+	var maxDcCount = 0;
+	var maxEcCount = 0;
+	
+	var dcdata = new Array(rsBlocks.length);
+	var ecdata = new Array(rsBlocks.length);
+	
+	for (var r = 0; r < rsBlocks.length; r++) {
+
+		var dcCount = rsBlocks[r].dataCount;
+		var ecCount = rsBlocks[r].totalCount - dcCount;
+
+		maxDcCount = Math.max(maxDcCount, dcCount);
+		maxEcCount = Math.max(maxEcCount, ecCount);
+		
+		dcdata[r] = new Array(dcCount);
+		
+		for (var i = 0; i < dcdata[r].length; i++) {
+			dcdata[r][i] = 0xff & buffer.buffer[i + offset];
+		}
+		offset += dcCount;
+		
+		var rsPoly = QRUtil.getErrorCorrectPolynomial(ecCount);
+		var rawPoly = new QRPolynomial(dcdata[r], rsPoly.getLength() - 1);
+
+		var modPoly = rawPoly.mod(rsPoly);
+		ecdata[r] = new Array(rsPoly.getLength() - 1);
+		for (var x = 0; x < ecdata[r].length; x++) {
+            var modIndex = x + modPoly.getLength() - ecdata[r].length;
+			ecdata[r][x] = (modIndex >= 0)? modPoly.get(modIndex) : 0;
+		}
+
+	}
+	
+	var totalCodeCount = 0;
+	for (var y = 0; y < rsBlocks.length; y++) {
+		totalCodeCount += rsBlocks[y].totalCount;
+	}
+
+	var data = new Array(totalCodeCount);
+	var index = 0;
+
+	for (var z = 0; z < maxDcCount; z++) {
+		for (var s = 0; s < rsBlocks.length; s++) {
+			if (z < dcdata[s].length) {
+				data[index++] = dcdata[s][z];
+			}
+		}
+	}
+
+	for (var xx = 0; xx < maxEcCount; xx++) {
+		for (var t = 0; t < rsBlocks.length; t++) {
+			if (xx < ecdata[t].length) {
+				data[index++] = ecdata[t][xx];
+			}
+		}
+	}
+
+	return data;
+
+};
+
+module.exports = QRCode;
+
+M['index']=module.exports;})();
+return {QRCode:M['index'],L:M['QRErrorCorrectLevel']};})();
+</script>
+<script>
+/* ====== CẤU HÌNH ====== */
+var CONFIG = {
+  APP_URL: "https://betweenus-mvp-8a77d.web.app"   // link web app chính thức
+};
+/* ======================== */
+
+(function(){
+  var appUrl = CONFIG.APP_URL;
+  document.querySelectorAll(".js-app-link").forEach(function(a){ a.href = appUrl; });
+  document.getElementById("app-url-text").textContent = appUrl.replace(/^https?:\/\//, "");
+
+  // Mã QR trỏ về link chính thức (mức sửa lỗi H để chừa chỗ cho logo giữa)
+  try {
+    var q = new QRLib.QRCode(-1, QRLib.L.H); q.addData(appUrl); q.make();
+    var n = q.getModuleCount(), d = "";
+    for (var r = 0; r < n; r++) for (var c = 0; c < n; c++) if (q.isDark(r, c)) d += "M" + c + " " + r + "h1v1h-1z";
+    document.getElementById("qr").innerHTML =
+      '<svg viewBox="0 0 ' + n + ' ' + n + '" shape-rendering="crispEdges"><path fill="#3D1B3A" d="' + d + '"/></svg>';
+  } catch (e) {}
+
+  var status = document.getElementById("status"), t;
+  function say(msg){ status.textContent = msg; clearTimeout(t); t = setTimeout(function(){ status.textContent = ""; }, 4000); }
+
+  // Sao chép: thử Clipboard API, không được thì dùng cách cũ, cuối cùng bôi đen link để người dùng tự chép
+  function copyLink(done){
+    function fallback(){
+      var ta = document.createElement("textarea");
+      ta.value = appUrl; ta.setAttribute("readonly", ""); ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, appUrl.length);
+      var ok = false; try { ok = document.execCommand("copy"); } catch (e) {}
+      document.body.removeChild(ta);
+      if (ok) done(true);
+      else {
+        var r = document.createRange(); r.selectNodeContents(document.getElementById("app-url-text"));
+        var sel = getSelection(); sel.removeAllRanges(); sel.addRange(r);
+        done(false);
+      }
+    }
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(appUrl).then(function(){ done(true); }, fallback);
+    else fallback();
+  }
+  document.getElementById("copy").addEventListener("click", function(){
+    copyLink(function(ok){ say(ok ? "Đã sao chép link. Dán vào Zalo hoặc Messenger để gửi nhé." : "Link đã được bôi đen, bấm giữ để sao chép."); });
+  });
+
+  // Phát hiện trình duyệt bên trong Facebook, Messenger, Instagram, Zalo
+  (function(){
+    var ua = navigator.userAgent || "";
+    var name = /Messenger|FB_IAB.*MESSENGER/i.test(ua) ? "Messenger" : /FBAN|FBAV|FB_IAB|FBIOS/i.test(ua) ? "Facebook"
+             : /Instagram/i.test(ua) ? "Instagram" : /Zalo/i.test(ua) ? "Zalo" : "";
+    if (!name) return;
+    var isAndroid = /android/i.test(ua);
+    document.getElementById("inapp-name").textContent = name;
+    document.getElementById("inapp-browser").textContent = isAndroid ? "Chrome" : "Safari";
+    if (isAndroid) {
+      var oc = document.getElementById("open-chrome");
+      oc.href = "intent://" + appUrl.replace(/^https?:\/\//, "") + "#Intent;scheme=https;package=com.android.chrome;end";
+      oc.hidden = false;
+    }
+    document.getElementById("inapp-copy").addEventListener("click", function(){
+      var b = this;
+      copyLink(function(ok){ b.textContent = ok ? "Đã sao chép, dán vào " + (isAndroid ? "Chrome" : "Safari") : "Bấm giữ link để sao chép"; });
+    });
+    document.getElementById("inapp").hidden = false;
+  })();
+
+  function selectTab(which){
+    ["ios","android"].forEach(function(k){
+      document.getElementById("tab-"+k).setAttribute("aria-selected", k === which ? "true" : "false");
+      document.getElementById("pane-"+k).hidden = k !== which;
+    });
+  }
+  document.getElementById("tab-ios").addEventListener("click", function(){ selectTab("ios"); });
+  document.getElementById("tab-android").addEventListener("click", function(){ selectTab("android"); });
+  if (/android/i.test(navigator.userAgent)) selectTab("android");
+})();
+</script>
+</body>
+</html>
